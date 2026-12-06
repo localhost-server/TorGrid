@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TorGrid — Official Download | 1,100-IP Rotating Tor Proxy &amp; Split-Tunnel Android VPN</title>
-  <meta name="description" content="Download TorGrid (v1.0.0) for Android, Windows, and Linux (.deb). 1-click self-healing multi-circuit Tor proxy connecting 100 to 1,100 unique parallel Exit IPs behind a single local SOCKS5 (:10000) &amp; HTTP (:8080) gateway with zero Docker and zero setup." />
+  <meta name="description" content="Download TorGrid (v1.1.0) for Android, Windows, and Linux (.deb). 1-click self-healing multi-circuit Tor proxy with live Relay Speed Tiers (Ultra-Fast ≥ 800 Mbps to All) and 100 to 1,100 unique parallel Exit IPs behind SOCKS5 (:10000) &amp; HTTP (:8080)." />
   <meta name="keywords" content="TorGrid, TorGrid download, TorGrid APK, TorGrid Linux deb, TorGrid Windows, multi-circuit Tor proxy, rotating Tor SOCKS5 proxy, rotating HTTP proxy, split-tunnel Tor VPN Android, Orbot alternative, Kali Linux rotating proxy, obfs4 bridge proxy" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://localhost-server.github.io/TorGrid/" />
@@ -47,7 +47,7 @@
         "applicationCategory": "SecurityApplication",
         "applicationSubCategory": "VPN & Proxy Software",
         "operatingSystem": "Android 8.0+, Windows 10/11 (x64), Debian, Ubuntu, Kali Linux (amd64, arm64)",
-        "softwareVersion": "1.0.0",
+        "softwareVersion": "1.1.0",
         "downloadUrl": "https://github.com/localhost-server/TorGrid/releases/latest",
         "description": "TorGrid is a 1-click self-healing multi-circuit Tor proxy and split-tunnel Android VPN that connects 100, 350, 700, or 1,100 strictly non-duplicate Tor Exit IPs in parallel behind a single local SOCKS5 (:10000) and HTTP/HTTPS (:8080) gateway.",
         "offers": {
@@ -96,22 +96,22 @@
 
   <style>
     :root {
-      --bg: #070510;
-      --card: #100d1f;
-      --card-alt: #16122b;
-      --border: #272046;
-      --text: #f8f7ff;
-      --muted: #b4b0c8;
-      --primary: #7c3aed;
-      --primary-light: #a78bfa;
+      --bg: #080305;
+      --card: #120608;
+      --card-alt: #1d0a0e;
+      --border: #4a151e;
+      --text: #fff5f6;
+      --muted: #cbb0b4;
+      --primary: #d90429;
+      --primary-light: #ff334b;
       --emerald: #10b981;
       --emerald-light: #34d399;
-      --grad: linear-gradient(135deg, #8b5cf6 0%, #4f46e5 55%, #c026d3 100%);
+      --grad: linear-gradient(135deg, #e60023 0%, #c8001e 55%, #9e0018 100%);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #1b123b 0%, var(--bg) 52%);
+      background: radial-gradient(circle at 50% 0%, #2a070e 0%, var(--bg) 52%);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -238,7 +238,7 @@
     </nav>
 
     <section class="hero" style="border-top:none;">
-      <div class="badge">v1.0.0 Official Release &bull; 100% Free &amp; Ad-Free</div>
+      <div class="badge">v1.1.0 Official Release &bull; Pure Red Theme &bull; Live Speed Tiers &bull; 100% Free</div>
       <h1>1-Click <span>1,100-IP Rotating Tor Proxy</span> &amp; Split-Tunnel Android VPN</h1>
       <p>
         Use hundreds of strictly unique, non-duplicate Tor Exit IPs in parallel behind a single local
@@ -250,7 +250,7 @@
         <a class="btn primary" href="https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid.apk">
           Download Android APK
         </a>
-        <a class="btn" href="https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.0.0_amd64.deb">
+        <a class="btn" href="https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.1.0_amd64.deb">
           Debian / Ubuntu / Kali (.deb)
         </a>
         <a class="btn" href="https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid-windows-amd64.exe">
@@ -296,14 +296,18 @@
           <p>Locked strictly to <code>127.0.0.1</code> by default on public Wi-Fi. Flip on <strong>Share on Wi-Fi LAN</strong> anytime (with optional password protection) to route other PCs or phones through TorGrid.</p>
         </div>
         <div class="card">
-          <h3>Built-in obfs4 Censorship Bypass</h3>
-          <p>On restricted ISP, campus, or workplace networks where direct Tor is blocked, switch in 1 click to built-in <code>obfs4</code> bridges or paste custom <code>@GetBridgesBot</code> lines.</p>
+          <h3>Live Relay Speed Tiers (New in v1.1.0)</h3>
+          <p>Filter all 3 hops (Guard, Middle &amp; Exit) by live Tor consensus capacity: <strong>Ultra-Fast (&ge; 800 Mbps)</strong>, <strong>Very Fast (&ge; 400 Mbps)</strong>, <strong>Fast (&ge; 200 Mbps)</strong>, <strong>Medium (&ge; 80 Mbps)</strong>, <strong>Slow (&ge; 25 Mbps)</strong>, or <strong>Very Slow / All</strong>—with automatic live node counts.</p>
+        </div>
+        <div class="card">
+          <h3>Built-in obfs4 &amp; Auto Update Notifier</h3>
+          <p>Switch in 1 click to built-in <code>obfs4</code> bridges on restricted networks, and get notified automatically across Android, Web Dashboard, and Desktop System Tray whenever a new GitHub release or hotfix arrives.</p>
         </div>
       </div>
     </section>
 
     <section id="downloads">
-      <h2>Direct Official Downloads (v1.0.0)</h2>
+      <h2>Direct Official Downloads (v1.1.0)</h2>
       <p class="sec-sub">All official binaries are published and checksummed on GitHub Releases.</p>
       <div class="dl-table-wrap">
         <table>
@@ -322,12 +326,12 @@
             </tr>
             <tr>
               <td><strong>Debian / Ubuntu / Kali (x64)</strong></td>
-              <td><a href="https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.0.0_amd64.deb"><strong>torgrid_1.0.0_amd64.deb</strong></a></td>
+              <td><a href="https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.1.0_amd64.deb"><strong>torgrid_1.1.0_amd64.deb</strong></a></td>
               <td>1-command <code>apt</code> installer &bull; Auto-installs dependencies + Desktop &amp; System Tray launcher</td>
             </tr>
             <tr>
               <td><strong>Debian / Raspberry Pi (ARM64)</strong></td>
-              <td><a href="https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.0.0_arm64.deb"><strong>torgrid_1.0.0_arm64.deb</strong></a></td>
+              <td><a href="https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.1.0_arm64.deb"><strong>torgrid_1.1.0_arm64.deb</strong></a></td>
               <td>Native 64-bit ARM <code>.deb</code> package for Raspberry Pi OS &amp; Debian/Ubuntu ARM64</td>
             </tr>
             <tr>
@@ -357,8 +361,8 @@
       <h2>Quick Start in 30 Seconds</h2>
       <p class="sec-sub">Install on Debian, Ubuntu, or Kali Linux and launch silently into your System Tray:</p>
       <div class="card">
-<pre>curl -fLO https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.0.0_amd64.deb
-sudo apt install -y ./torgrid_1.0.0_amd64.deb
+<pre>curl -fLO https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.1.0_amd64.deb
+sudo apt install -y ./torgrid_1.1.0_amd64.deb
 torgrid --daemon
 
 # Test rotating Exit IPs via SOCKS5 (:10000) or HTTP (:8080):

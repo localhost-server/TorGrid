@@ -12,13 +12,13 @@ TorGrid connects hundreds of **strictly unique, non-duplicate Tor Exit IPs in pa
 
 ---
 
-## Direct Downloads (`v1.0.0` — 100% Free & Ad-Free)
+## Direct Downloads (`v1.1.0` — 100% Free & Ad-Free)
 
 | Platform | Download | Details |
 | :--- | :--- | :--- |
 | **Android (`arm64` + `arm32`)** | [**Download `torgrid.apk`**](https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid.apk) | Universal APK (Android 8.0+) • Whole-Phone & Per-App VPN + Local/Wi-Fi Proxy (`tor` & `obfs4proxy` bundled) |
-| **Debian / Ubuntu / Kali (`amd64 .deb`)** | [**Download `torgrid_1.0.0_amd64.deb`**](https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.0.0_amd64.deb) | 1-command `apt` installer • Native **System Tray** indicator + auto-installs `tor` & `obfs4proxy` |
-| **Debian / Raspberry Pi (`arm64 .deb`)** | [**Download `torgrid_1.0.0_arm64.deb`**](https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.0.0_arm64.deb) | 1-command ARM64 `apt` installer (Raspberry Pi OS 64-bit, Debian/Ubuntu ARM64) |
+| **Debian / Ubuntu / Kali (`amd64 .deb`)** | [**Download `torgrid_1.1.0_amd64.deb`**](https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.1.0_amd64.deb) | 1-command `apt` installer • Native **System Tray** indicator + auto-installs `tor` & `obfs4proxy` |
+| **Debian / Raspberry Pi (`arm64 .deb`)** | [**Download `torgrid_1.1.0_arm64.deb`**](https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid_1.1.0_arm64.deb) | 1-command ARM64 `apt` installer (Raspberry Pi OS 64-bit, Debian/Ubuntu ARM64) |
 | **Windows (`x86_64`)** | [**Download `torgrid-windows-amd64.exe`**](https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid-windows-amd64.exe) | 100% standalone **Windows System Tray** `.exe` — **bundles `tor.exe` & `obfs4` (`lyrebird.exe`) inside**, zero setup |
 | **Linux Portable (`x86_64` / `ARM64`)** | [**`torgrid-linux-amd64`**](https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid-linux-amd64) · [**`torgrid-linux-arm64`**](https://github.com/localhost-server/TorGrid/releases/latest/download/torgrid-linux-arm64) | Standalone static binaries for Arch, Fedora, Alpine, or headless servers |
 | **SHA-256 Checksums** | [**`SHA256SUMS`**](https://github.com/localhost-server/TorGrid/releases/latest/download/SHA256SUMS) | Verify integrity of all official release binaries |
@@ -53,19 +53,37 @@ TorGrid connects hundreds of **strictly unique, non-duplicate Tor Exit IPs in pa
 - **Public Wi-Fi Safe by Default (`Share on Wi-Fi LAN` Firewall):**
   - **OFF (Default — Device-Only `127.0.0.1`):** Blocks everyone else on public café, airport, hotel, or college Wi-Fi (`403 Forbidden`).
   - **ON:** Unlocks `:10000`, `:8080`, and the live-synced **Browser Dashboard** (`/dashboard`) for your PC or Hotspot devices, with optional password protection.
+- **Live Relay Speed Tiers (`Ultra-Fast` → `Very Slow / All`, New in `v1.1.0`):**
+  - Filter circuits by measured relay capacity directly from Tor's hourly consensus (**Ultra-Fast `≥ 800 Mbps`**, **Very Fast `≥ 400 Mbps`**, **Fast `≥ 200 Mbps`**, **Medium `≥ 80 Mbps`**, **Slow `≥ 25 Mbps`**, or **Very Slow / All**).
+  - Applies the selected speed floor across **all 3 circuit hops** (`Guard → Middle → Exit`) and dynamically displays live qualifying node counts (faster tiers are always included).
+- **Built-in GitHub Release Update Notifier (New in `v1.1.0`):**
+  - Automatically checks `localhost-server/TorGrid` GitHub Releases for new version tags and SHA-256 rebuilds across Android, Web Dashboard, and Desktop System Tray.
 - **Built-in Censorship Circumvention (`obfs4` Bridges):**
   - Switch between **Direct** (fastest), **Built-in `obfs4`**, or **Custom Bridges** from Telegram `@GetBridgesBot`.
 
 ---
 
-## Exit IP Grid Sizes
+## Exit IP Grid Sizes & Live Relay Speed Tiers
 
+### By Pool Size (All Speeds)
 | Mode | Parallel Unique Exit IPs | Best For |
 | :--- | :--- | :--- |
 | **Eco** | **`100` Exit IPs** | Everyday Phone VPN browsing, Telegram, or `obfs4` bridges |
 | **Light** *(Default)* | **`350` Exit IPs** | Best daily balance for Phone VPN + PC Wi-Fi proxy browsing |
 | **Standard** | **`700` Exit IPs** | Multi-tab OSINT research, QA testing, and high-concurrency rotation |
 | **Turbo** | **`1,100` Exit IPs** | Maximum rotation across nearly the entire global Tor exit pool |
+
+### By Relay Speed (Live Consensus — New in `v1.1.0`)
+| Speed Tier | Min Shared Relay Capacity | Typical Live Nodes | Includes Faster Tiers? |
+| :--- | :--- | :--- | :--- |
+| **Ultra-Fast** | **`≥ 800 Mbps`** (`BW ≥ 100k`) | `~24` live | Top ~2% fastest relays |
+| **Very Fast** | **`≥ 400 Mbps`** (`BW ≥ 50k`) | `~175` live | Yes (includes Ultra-Fast) |
+| **Fast** | **`≥ 200 Mbps`** (`BW ≥ 25k`) | `~435` live | Yes (includes Ultra-Fast + Very Fast) |
+| **Medium** | **`≥ 80 Mbps`** (`BW ≥ 10k`) | `~700` live | Yes (includes faster tiers) |
+| **Slow** | **`≥ 25 Mbps`** (`BW ≥ 3k`) | `~1,100` active | Yes (includes faster tiers) |
+| **Very Slow / All** | **All speeds (`< 25 Mbps` incl.)** | `~1,100` active | Full network diversity |
+
+> Node counts update automatically from Tor's hourly consensus while connected — zero background probing when disconnected.
 
 ---
 
@@ -79,7 +97,7 @@ TorGrid connects hundreds of **strictly unique, non-duplicate Tor Exit IPs in pa
 ### 2. Linux PC (`.deb` Package or Portable Binary — System Tray Mode)
 ```bash
 # Option A — Debian / Ubuntu / Kali / Mint (.deb auto-installs tor & obfs4proxy + System Tray launcher):
-sudo apt install ./torgrid_1.0.0_amd64.deb
+sudo apt install ./torgrid_1.1.0_amd64.deb
 torgrid --daemon
 # (Or click "TorGrid" in your App Menu — manage everything right from your top System Tray icon!)
 
