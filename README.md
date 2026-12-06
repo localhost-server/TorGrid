@@ -1,6 +1,6 @@
 # TorGrid
 
-**1-Click `100`–`1,100` Unique-IP Rotating Tor Proxy & Split-Tunnel Android VPN** — use anywhere, anytime on **Android**, **Windows**, and **Linux** with **zero Docker, zero config files, and zero technical setup**.
+**1-Click `100`–`1,100` Unique-IP Rotating Tor Proxy & Split-Tunnel Android VPN** — **works completely independently** on **Android**, **Windows**, and **Linux** with **no Tor Browser, no Orbot, no separate Tor installation** (Tor & `obfs4` are bundled directly inside the Android APK and Windows `.exe`; Debian/Ubuntu/Kali `.deb` pulls dependencies automatically in 1 command), **zero Docker, and zero config files**.
 
 **Official Website:** [https://localhost-server.github.io/TorGrid/](https://localhost-server.github.io/TorGrid/)
 
@@ -56,6 +56,12 @@ TorGrid connects hundreds of **strictly unique, non-duplicate Tor Exit IPs in pa
 - **Live Relay Speed Tiers (`Ultra-Fast` → `Slow`, New in `v1.1.0`):**
   - Filter circuits by measured relay capacity directly from Tor's hourly consensus (**Ultra-Fast `≥ 800 Mbps`**, **Very Fast `≥ 400 Mbps`**, **Fast `≥ 200 Mbps`**, **Medium `≥ 80 Mbps`**, or **Slow `≥ 25 Mbps`, capped at `1,100` IPs**).
   - Applies the selected speed floor across **all 3 circuit hops** (`Guard → Middle → Exit`) and dynamically displays live qualifying node counts (faster tiers are always included).
+- **Works Independently (Zero Separate Tor Setup):**
+  - **Android (`torgrid.apk`)** and **Windows (`torgrid-windows-amd64.exe`)** are 100% self-contained with official `tor` and `obfs4` bundled inside — no Tor Browser, Orbot, or manual Tor installation required. On Debian/Ubuntu/Kali, `apt install ./torgrid_1.1.0_amd64.deb` handles everything in 1 command.
+- **Instant Usability & Automatic 3-Circuit Failover:**
+  - **Use immediately while filling:** You don't have to wait for `1,100/1,100` — TorGrid skips unconnected slots and routes your traffic exclusively across already-connected healthy Exit IPs as soon as they come online.
+  - **Automatic request failover:** If an Exit IP drops or stalls during connection setup, TorGrid silently retries your request across up to **3 different healthy Exit IPs** while evicting and replacing the dead circuit immediately in the background.
+  - **Hourly consensus sync (zero idle traffic):** While connected, TorGrid automatically hot-reloads Tor's hourly consensus so Speed Tiers stay strictly above your selected speed floor (`≥ 25 Mbps` to `≥ 800 Mbps`), with zero background network traffic when disconnected.
 - **Built-in Censorship Circumvention (`obfs4` Bridges):**
   - Switch between **Direct** (fastest), **Built-in `obfs4`**, or **Custom Bridges** from Telegram `@GetBridgesBot`.
 

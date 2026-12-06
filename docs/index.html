@@ -74,10 +74,18 @@
           },
           {
             "@type": "Question",
-            "name": "Does TorGrid require Docker, Python, or terminal setup?",
+            "name": "Do I need to install Tor, Tor Browser, or Orbot separately?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. TorGrid runs as a standalone native Android APK (with Tor and obfs4proxy bundled inside), a silent Windows System Tray .exe, and a 1-command Debian/Ubuntu/Kali .deb package with a native System Tray menu."
+              "text": "No. TorGrid works completely independently with zero Docker and zero config files. Official Tor and obfs4 are bundled directly inside the Android APK and the standalone Windows .exe, and the Debian/Ubuntu/Kali .deb installer pulls dependencies automatically in one apt command."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if an Exit IP drops or while circuits are still connecting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TorGrid routes traffic exclusively across already-connected healthy circuits, so you can browse immediately even while larger pools are still filling. If an Exit IP fails during a request, TorGrid silently retries across up to 3 different healthy Exit IPs and replaces dead circuits immediately from spares while hot-reloading Tor's hourly consensus to enforce your selected Speed Tier."
             }
           },
           {
@@ -389,8 +397,12 @@ curl -x http://127.0.0.1:8080 https://api.ipify.org?format=json</pre>
         <p>Standard Tor (:9050) and Orbot route all your requests through a single circuit for ~10 minutes, causing slow speeds and fast rate-limiting. TorGrid connects 100 to 1,100 guaranteed non-duplicate Tor Exit IPs concurrently and distributes connections across all of them in round-robin order.</p>
       </details>
       <details>
-        <summary>Does TorGrid require Docker or complex configuration?</summary>
-        <p>Zero Docker and zero configuration files. On Android, Tor and obfs4proxy are bundled inside the APK. On Debian/Ubuntu/Kali, the .deb installer pulls tor &amp; obfs4proxy automatically via apt and adds a native System Tray icon. On Windows, double-clicking the .exe runs silently in your System Tray.</p>
+        <summary>Do I need to install Tor, Tor Browser, or Orbot separately?</summary>
+        <p><strong>No — TorGrid works completely independently</strong> with zero Docker and zero config files. Official <code>tor</code> and <code>obfs4</code> are bundled directly inside both the Android APK and the standalone Windows <code>.exe</code> (no Tor Browser, Orbot, or separate Tor setup required). On Debian/Ubuntu/Kali, the 1-command <code>.deb</code> installer pulls <code>tor</code> &amp; <code>obfs4proxy</code> automatically via <code>apt</code> and adds a native System Tray icon.</p>
+      </details>
+      <details>
+        <summary>Can I use TorGrid immediately while a large pool is still connecting, and what if an IP drops?</summary>
+        <p><strong>Yes.</strong> You never have to wait for all 1,100 circuits to finish — TorGrid skips unconnected slots and routes your apps immediately across every circuit that is already connected. If any Exit IP fails or drops when a request starts, TorGrid automatically retries across up to <strong>3 different healthy Exit IPs</strong> and immediately replaces the dead IP in the background. In Relay Speed Tiers, TorGrid also hot-reloads Tor's hourly consensus automatically to keep replacement IPs strictly above your selected speed floor (with zero background traffic when disconnected).</p>
       </details>
       <details>
         <summary>Can I share TorGrid from my Android phone or PC to other devices on Wi-Fi?</summary>
