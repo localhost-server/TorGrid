@@ -56,8 +56,6 @@ TorGrid connects hundreds of **strictly unique, non-duplicate Tor Exit IPs in pa
 - **Live Relay Speed Tiers (`Ultra-Fast` → `Very Slow / All`, New in `v1.1.0`):**
   - Filter circuits by measured relay capacity directly from Tor's hourly consensus (**Ultra-Fast `≥ 800 Mbps`**, **Very Fast `≥ 400 Mbps`**, **Fast `≥ 200 Mbps`**, **Medium `≥ 80 Mbps`**, **Slow `≥ 25 Mbps`**, or **Very Slow / All**).
   - Applies the selected speed floor across **all 3 circuit hops** (`Guard → Middle → Exit`) and dynamically displays live qualifying node counts (faster tiers are always included).
-- **Built-in GitHub Release Update Notifier (New in `v1.1.0`):**
-  - Automatically checks `localhost-server/TorGrid` GitHub Releases for new version tags and SHA-256 rebuilds across Android, Web Dashboard, and Desktop System Tray.
 - **Built-in Censorship Circumvention (`obfs4` Bridges):**
   - Switch between **Direct** (fastest), **Built-in `obfs4`**, or **Custom Bridges** from Telegram `@GetBridgesBot`.
 
