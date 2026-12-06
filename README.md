@@ -122,6 +122,10 @@ curl -x http://127.0.0.1:8080 https://api.ipify.org?format=json
 TorGrid is **100% free and ad-free**. If it helps your workflow, you can support ongoing development:
 
 - **Ko-fi:** [https://ko-fi.com/kaliansh](https://ko-fi.com/kaliansh)
+- **Bitcoin (`BTC` Network):**
+  ```text
+  12ED71no1Xxs7k6DXEpXTexakyisvhtGXf
+  ```
 - **Ethereum / ERC20 (`ETH` / `USDT` / `USDC`):**
   ```text
   0x9d7fa4d4b1daad6464d64851fa021f49f6e54836
