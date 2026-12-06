@@ -53,8 +53,8 @@ TorGrid connects hundreds of **strictly unique, non-duplicate Tor Exit IPs in pa
 - **Public Wi-Fi Safe by Default (`Share on Wi-Fi LAN` Firewall):**
   - **OFF (Default — Device-Only `127.0.0.1`):** Blocks everyone else on public café, airport, hotel, or college Wi-Fi (`403 Forbidden`).
   - **ON:** Unlocks `:10000`, `:8080`, and the live-synced **Browser Dashboard** (`/dashboard`) for your PC or Hotspot devices, with optional password protection.
-- **Live Relay Speed Tiers (`Ultra-Fast` → `Very Slow / All`, New in `v1.1.0`):**
-  - Filter circuits by measured relay capacity directly from Tor's hourly consensus (**Ultra-Fast `≥ 800 Mbps`**, **Very Fast `≥ 400 Mbps`**, **Fast `≥ 200 Mbps`**, **Medium `≥ 80 Mbps`**, **Slow `≥ 25 Mbps`**, or **Very Slow / All**).
+- **Live Relay Speed Tiers (`Ultra-Fast` → `Slow`, New in `v1.1.0`):**
+  - Filter circuits by measured relay capacity directly from Tor's hourly consensus (**Ultra-Fast `≥ 800 Mbps`**, **Very Fast `≥ 400 Mbps`**, **Fast `≥ 200 Mbps`**, **Medium `≥ 80 Mbps`**, or **Slow `≥ 25 Mbps`, capped at `1,100` IPs**).
   - Applies the selected speed floor across **all 3 circuit hops** (`Guard → Middle → Exit`) and dynamically displays live qualifying node counts (faster tiers are always included).
 - **Built-in Censorship Circumvention (`obfs4` Bridges):**
   - Switch between **Direct** (fastest), **Built-in `obfs4`**, or **Custom Bridges** from Telegram `@GetBridgesBot`.
@@ -78,8 +78,7 @@ TorGrid connects hundreds of **strictly unique, non-duplicate Tor Exit IPs in pa
 | **Very Fast** | **`≥ 400 Mbps`** (`BW ≥ 50k`) | `~175` live | Yes (includes Ultra-Fast) |
 | **Fast** | **`≥ 200 Mbps`** (`BW ≥ 25k`) | `~435` live | Yes (includes Ultra-Fast + Very Fast) |
 | **Medium** | **`≥ 80 Mbps`** (`BW ≥ 10k`) | `~700` live | Yes (includes faster tiers) |
-| **Slow** | **`≥ 25 Mbps`** (`BW ≥ 3k`) | `~1,100` active | Yes (includes faster tiers) |
-| **Very Slow / All** | **All speeds (`< 25 Mbps` incl.)** | `~1,100` active | Full network diversity |
+| **Slow** | **`≥ 25 Mbps`** (`BW ≥ 3k`) | `1,100` max | Yes (includes faster tiers) |
 
 > Node counts update automatically from Tor's hourly consensus while connected — zero background probing when disconnected.
 
