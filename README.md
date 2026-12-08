@@ -1,4 +1,4 @@
-# TorGrid
+<h1><img src="screenshots/torgrid-icon-512.png" width="38" height="38" align="absmiddle" alt="TorGrid" />&nbsp; TorGrid</h1>
 
 **1-Click `100`–`1,100` Unique-IP Rotating Tor Proxy & Split-Tunnel Android VPN** — **works completely independently** on **Android**, **Windows**, and **Linux** with **no Tor Browser, no Orbot, no separate Tor installation** (Tor & `obfs4` are bundled directly inside the Android APK and Windows `.exe`; Debian/Ubuntu/Kali `.deb` pulls dependencies automatically in 1 command), **zero Docker, and zero config files**.
 
