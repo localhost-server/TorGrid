@@ -405,8 +405,8 @@ curl -x http://127.0.0.1:8080 https://api.ipify.org?format=json</pre>
         <p><strong>Yes.</strong> You never have to wait for all 1,100 circuits to finish — TorGrid skips unconnected slots and routes your apps immediately across every circuit that is already connected. If any Exit IP fails or drops when a request starts, TorGrid automatically retries across up to <strong>3 different healthy Exit IPs</strong> and immediately replaces the dead IP in the background. In Relay Speed Tiers, TorGrid also hot-reloads Tor's hourly consensus automatically to keep replacement IPs strictly above your selected speed floor (with zero background traffic when disconnected).</p>
       </details>
       <details>
-        <summary>Can I share TorGrid from my Android phone or PC to other devices on Wi-Fi?</summary>
-        <p>Yes. By default TorGrid binds strictly to 127.0.0.1 so strangers on public Wi-Fi cannot touch your proxy. Turning on "Share on Wi-Fi LAN" in the Android Proxy tab or PC System Tray immediately exposes :10000 (SOCKS5) and :8080 (HTTP) on your local Wi-Fi IP with optional password authentication.</p>
+        <summary>Can I share TorGrid from my Android phone or PC to other devices on Wi-Fi, and how does the LAN Password work?</summary>
+        <p><strong>Yes.</strong> By default TorGrid binds strictly to <code>127.0.0.1</code> so strangers on public Wi-Fi cannot touch your proxy. Turning on <strong>Share on Wi-Fi LAN</strong> exposes <code>:10000</code> (SOCKS5) and <code>:8080</code> (HTTP) on your local Wi-Fi IP. Turn on <strong>Require LAN Password</strong> to protect shared Wi-Fi: other devices authenticate with any username (e.g. <code>torgrid</code>) and your <strong>LAN Password / API Key</strong> as the password (browsers prompt via standard HTTP <code>407</code>, or open <code>http://&lt;ip&gt;:8080/dashboard?key=&lt;password&gt;</code> for the Browser Dashboard). Tap <strong>Generate New Key</strong> anytime on the host device to rotate the password immediately.</p>
       </details>
     </section>
 

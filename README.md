@@ -123,6 +123,22 @@ curl --socks5-hostname 127.0.0.1:10000 https://api.ipify.org?format=json
 curl -x http://127.0.0.1:8080 https://api.ipify.org?format=json
 ```
 
+### 5. Sharing Over Wi-Fi LAN & Using a LAN Password
+1. Turn on **Share on Wi-Fi LAN** in the Android **Proxy** tab (or in the Desktop Dashboard / System Tray) to unlock your local Wi-Fi/Hotspot IP (`192.168.x.x`).
+2. *(Optional — Recommended on shared Wi-Fi)* Turn on **Require LAN Password** so other devices on the Wi-Fi must authenticate. Apps running on the host device itself (`127.0.0.1`) never need a password.
+3. Connect from another device using **any username** (e.g. `torgrid`) and your **LAN Password / API Key** as the password:
+   ```bash
+   # HTTP / HTTPS Proxy (browsers also get a standard 407 login prompt):
+   curl -x http://torgrid:<LAN_PASSWORD>@192.168.x.x:8080 https://api.ipify.org?format=json
+
+   # SOCKS5 Proxy (curl, Telegram, scripts, browsers):
+   curl --socks5-hostname 192.168.x.x:10000 --proxy-user torgrid:<LAN_PASSWORD> https://api.ipify.org?format=json
+
+   # Browser Dashboard (or open /dashboard and enter the password in the prompt):
+   http://192.168.x.x:8080/dashboard?key=<LAN_PASSWORD>
+   ```
+4. Tap **Generate New Key** anytime inside TorGrid on the host device to immediately rotate your LAN Password and revoke previously connected LAN devices.
+
 ---
 
 ## Verification & Official Signing Fingerprint
