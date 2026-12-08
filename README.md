@@ -61,7 +61,7 @@ TorGrid connects hundreds of **strictly unique, non-duplicate Tor Exit IPs in pa
 - **Instant Usability & Automatic 3-Circuit Failover:**
   - **Use immediately while filling:** You don't have to wait for `1,100/1,100` — TorGrid skips unconnected slots and routes your traffic exclusively across already-connected healthy Exit IPs as soon as they come online.
   - **Automatic request failover:** If an Exit IP drops or stalls during connection setup, TorGrid silently retries your request across up to **3 different healthy Exit IPs** while evicting and replacing the dead circuit immediately in the background.
-  - **Live hourly dynamic sync & graceful drain (zero idle traffic):** While connected in any Relay Speed tier, TorGrid watches Tor's hourly consensus — automatically adding newly qualifying Exit IPs to your live grid, gracefully draining any relay that drops below your speed floor (letting in-flight requests finish before closing), and updating the live numerator/denominator with zero background traffic when disconnected.
+  - **Live hourly dynamic sync & graceful drain (zero idle traffic):** While connected in any Relay Speed tier, TorGrid watches Tor's hourly consensus — automatically adding newly qualifying Exit IPs to your live grid, gracefully draining any relay that drops below your speed floor (letting in-flight requests finish before closing), and updating the live connected IP count & Grid list with zero background traffic when disconnected.
 - **Built-in Censorship Circumvention (`obfs4` Bridges):**
   - Switch between **Direct** (fastest), **Built-in `obfs4`**, or **Custom Bridges** from Telegram `@GetBridgesBot`.
 
@@ -86,7 +86,7 @@ TorGrid connects hundreds of **strictly unique, non-duplicate Tor Exit IPs in pa
 | **Medium** | **`≥ 80 Mbps`** (`BW ≥ 10k`) | Dynamic hourly consensus | Yes (includes faster tiers) |
 | **Slow** | **`≥ 25 Mbps`** (`BW ≥ 3k`) | Dynamic hourly (max `1,100`) | Yes (includes faster tiers) |
 
-> Pool size, numerator/denominator, and the live Grid IP list update dynamically every hour from Tor's live consensus while connected — newly qualifying relays join automatically and slower ones gracefully drain out (zero background probing when disconnected).
+> Active relays, the live connected IP count, and the live Grid IP list update dynamically every hour from Tor's live consensus while connected — newly qualifying relays join automatically and slower ones gracefully drain out (zero background probing when disconnected).
 
 ---
 
@@ -137,7 +137,7 @@ curl -x http://127.0.0.1:8080 https://api.ipify.org?format=json
    # Browser Dashboard (or open /dashboard and enter the password in the prompt):
    http://192.168.x.x:8080/dashboard?key=<LAN_PASSWORD>
    ```
-4. Tap **Generate New Key** anytime inside TorGrid on the host device to immediately rotate your LAN Password and revoke previously connected LAN devices.
+4. Tap **Generate New Key** anytime inside TorGrid on the host device to immediately rotate your LAN Password, revoke old credentials, and disconnect active remote LAN tunnels.
 
 ---
 
