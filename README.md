@@ -170,7 +170,8 @@ TorGrid is **100% free and ad-free**. If it helps your workflow, you can support
 
 ---
 
-## License & Third-Party Notices
+## Privacy Policy, License & Third-Party Notices
 
+- **Privacy Policy:** Zero data collection, zero analytics, 100% local execution — read [PRIVACY_POLICY.md](PRIVACY_POLICY.md) (or online at [localhost-server.github.io/TorGrid/privacy.html](https://localhost-server.github.io/TorGrid/privacy.html)).
 - Distributed free of charge under the [TorGrid Freeware No-Resale License](LICENSE). Commercial resale, paywalling, or rebranded redistribution is strictly prohibited.
 - Unmodified open-source component attributions (`Tor`, `obfs4proxy`, `gVisor`, `Go`, `Android Jetpack`) are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
